@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-03T16:43:03+05:30",
+  "active_session_id": "SCRUM-9",
+  "sessions": {
+    "SCRUM-9": {
+      "workflow_id": "SCRUM-9-agentic-sdlc",
+      "context_path": "requirements.md",
+      "repository": "https://github.com/ruchikajoshi88-source/RuchikaJoshi_Capstone_GitHubCopilot",
+      "branch": "feature/SCRUM-9-unit-converter",
+      "base_branch": "main",
+      "jira_url": "https://ruchikajoshi88.atlassian.net/browse/SCRUM-9",
+      "status": "PAUSED",
+      "current_stage": "step_8_verification_pr_release",
+      "pending_gate": "Explicit release approval and establishment of a commit/base diff before PR creation",
+      "last_checkpoint": "step_8_pr_draft_recorded_release_blocked",
+      "steps": {
+        "1_requirements": {
+          "status": "complete",
+          "approval": "approved",
+          "artifact": "requirements.md",
+          "notes": "Jira SCRUM-9 confirmed authoritative for this branch."
+        },
+        "2_architecture": {
+          "status": "complete",
+          "approval": "approved",
+          "artifact": "architecture.md",
+          "decision": "API result rounded to 2 decimals; UI temperatures 1 decimal, distance/mass 2 decimals."
+        },
+        "3_design_review": {
+          "status": "complete",
+          "approval": "approved",
+          "artifact": "design-review.md",
+          "findings": [
+            "Specify deterministic rounding.",
+            "Define API value input type.",
+            "Render errors as text.",
+            "Provide repeatable UI verification."
+          ]
+        },
+        "4_implementation_planning": {
+          "status": "complete",
+          "approval": "approved",
+          "artifact": "impl-plan.md"
+        },
+        "5_implementation": {
+          "status": "complete",
+          "approval": "approved",
+          "artifacts": [
+            "apps/unit_converter/",
+            "tests/unit/",
+            "tests/integration/",
+            "requirements.txt",
+            "README.md"
+          ],
+          "validation": [
+            "Focused pytest: 36 passed.",
+            "JavaScript syntax check passed.",
+            "Live local app returned HTTP 200; 10 km converted to 6.21 mi."
+          ]
+        },
+        "6_qa_testing": {
+          "status": "complete_with_unverified_ui_checks",
+          "approval": "user_authorized_next_phase",
+          "validation": [
+            "Full pytest: 36 passed; one Starlette/httpx deprecation warning.",
+            "Browser: page loaded and 10 km displayed as 6.21 mi.",
+            "Empty input returned HTTP 422."
+          ],
+          "unverified": [
+            "Validation message visible in UI.",
+            "Clear/reset removes input, result, and error."
+          ],
+          "next_action": "The user said to proceed to the next SDLC phase; the unverified UI checks remain a disclosed limitation."
+        },
+        "7_code_security_review": {
+          "status": "review_and_selected_fixes_complete",
+          "approval": "approved_to_proceed",
+          "artifact": "review.md",
+          "findings": [
+            "CR-01 MEDIUM: Fixed by rejecting API results when JSON number serialization would lose two-decimal precision.",
+            "CR-02 MEDIUM: Fixed by normalizing rounded Decimal zero to positive zero.",
+            "CR-03 MEDIUM: Fixed by adding decimal-valued API success cases.",
+            "CR-04 LOW: Exponent notation remains accepted; no change requested."
+          ],
+          "security_assessment": "No security-specific vulnerability identified. Secret check was text-pattern search only, not a dedicated secrets scanner.",
+          "limitations": [
+            "No committed baseline diff; implementation files are untracked.",
+            "Validation message rendering and Clear/reset UI behavior remain unverified.",
+            "Unit tests do cover positive and negative half-up rounding boundaries.",
+            "The supported numeric response range is limited to results that preserve exact two-decimal precision when represented as a JSON number."
+          ],
+          "fix_selection": "User selected CR-01, CR-02, and CR-03; CR-04 was excluded.",
+          "validation": [
+            "Test-first run before fixes: 3 failed, 41 passed, exposing negative zero and precision serialization.",
+            "Focused and full pytest after fixes: 44 passed; one Starlette/httpx deprecation warning.",
+            "python -m compileall -q apps tests: passed."
+          ],
+          "next_action": "Await explicit user approval before starting Step 8."
+        },
+        "8_verification_pr_release": {
+          "status": "verification_passed_with_limitations_release_blocked",
+          "approval": "step_8_authorized",
+          "artifact": "verify.md",
+          "timestamp": "2026-12-03T16:43:03+05:30",
+          "test_results": [
+            "Required command pytest tests/unit tests/integration tests/resilience -v --cov=. exited 4 because tests/resilience does not exist.",
+            "Without PYTHONPATH, pytest tests/unit tests/integration -v --cov=. exited 2 because the apps package was not importable under the standalone Windows pytest launcher.",
+            "With PYTHONPATH=., available unit and integration suites: 44 passed, 1 upstream warning, 98% total coverage.",
+            "python -m pytest -q: 44 passed, 1 upstream warning.",
+            "python -m compileall -q apps tests: passed.",
+            "Final local server smoke test: GET / HTTP 200; 10 km API conversion returned 6.21."
+          ],
+          "unverified": [
+            "Browser interactions were not independently observed; user reported validation-message display and Clear/reset both passed."
+          ],
+          "user_reported_acceptance": {
+            "validation_message": "passed",
+            "clear_reset": "passed"
+          },
+          "release_status": "Blocked; no commits exist and the remote repository has no default main branch. PR description drafted; no commit, push, PR, or Jira transition was made.",
+          "artifacts": [
+            "verify.md",
+            "pr-description.md"
+          ],
+          "next_action": "User must establish the intended main base branch and explicitly request any commit/push/PR action."
+        }
+      }
+    }
+  }
+}
