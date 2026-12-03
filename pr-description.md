@@ -29,7 +29,7 @@ Implements the SCRUM-9 Unit Converter as a local FastAPI application with a brow
 
 # Known Limitations
 
-- The feature branch and the newly initialized `main` branch originally had unrelated root commits. Per user approval, a merge commit is being used to connect the histories without rewriting or force-pushing the feature branch; the README conflict is resolved while preserving the repository title and converter instructions.
+- The feature branch and `main` originally had unrelated root commits. Per user approval, merge commit `61664dbc4cbaaacd61dcd27a4671deb5be36684a` connects the histories without rewriting or force-pushing the feature branch; the README conflict was resolved while preserving the repository title and converter instructions.
 - The LOW review finding CR-04 remains: scientific notation is accepted although the Jira requirement does not specify it.
 - The user-reported validation and Clear/reset interactions were not independently observed.
 - No dedicated entropy-based secrets scanner was run; review used text-pattern search only.
