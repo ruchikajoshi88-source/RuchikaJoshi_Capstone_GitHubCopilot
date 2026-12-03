@@ -29,7 +29,7 @@ Implements the SCRUM-9 Unit Converter as a local FastAPI application with a brow
 
 # Known Limitations
 
-- PR/release is blocked: the local feature branch has no commits, and the remote repository has no default `main` branch. This description is a draft only; no commit or PR was created.
+- PR/release is blocked: feature commit `ebdd72864e2b65e06de9b033480b29b208ae0f7a` is pushed, but the remote repository has no default `main` branch. This description is a draft only; no PR was created.
 - The LOW review finding CR-04 remains: scientific notation is accepted although the Jira requirement does not specify it.
 - The user-reported validation and Clear/reset interactions were not independently observed.
 - No dedicated entropy-based secrets scanner was run; review used text-pattern search only.
