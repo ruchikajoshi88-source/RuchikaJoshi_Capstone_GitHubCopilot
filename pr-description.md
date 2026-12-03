@@ -29,7 +29,7 @@ Implements the SCRUM-9 Unit Converter as a local FastAPI application with a brow
 
 # Known Limitations
 
-- PR/release is blocked: feature commit `ebdd72864e2b65e06de9b033480b29b208ae0f7a` and documentation checkpoint `1df9804efb3b554df3c40cf2f1abcb8347b54e73` are pushed. GitHub currently defaults to the feature branch because it was the first pushed branch; the requested `main` base does not exist. This description is a draft only; no PR was created.
+- The feature branch and the newly initialized `main` branch originally had unrelated root commits. Per user approval, a merge commit is being used to connect the histories without rewriting or force-pushing the feature branch; the README conflict is resolved while preserving the repository title and converter instructions.
 - The LOW review finding CR-04 remains: scientific notation is accepted although the Jira requirement does not specify it.
 - The user-reported validation and Clear/reset interactions were not independently observed.
 - No dedicated entropy-based secrets scanner was run; review used text-pattern search only.

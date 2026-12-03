@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:51:43+05:30",
+  "updated_at": "2026-12-03T17:01:30+05:30",
   "active_session_id": "SCRUM-9",
   "sessions": {
     "SCRUM-9": {
@@ -10,10 +10,10 @@
       "branch": "feature/SCRUM-9-unit-converter",
       "base_branch": "main",
       "jira_url": "https://ruchikajoshi88.atlassian.net/browse/SCRUM-9",
-      "status": "PAUSED",
+      "status": "IN_PROGRESS",
       "current_stage": "step_8_verification_pr_release",
-      "pending_gate": "Remote main base branch must be established before PR creation",
-      "last_checkpoint": "step_8_feature_branch_pushed_pr_waiting_for_main",
+      "pending_gate": "Push the approved merge commit and create the PR against main",
+      "last_checkpoint": "step_8_main_merge_approved_readme_conflict_resolved",
       "steps": {
         "1_requirements": {
           "status": "complete",
@@ -60,18 +60,18 @@
           ]
         },
         "6_qa_testing": {
-          "status": "complete_with_unverified_ui_checks",
-          "approval": "user_authorized_next_phase",
+          "status": "complete_with_user_reported_ui_checks",
+          "approval": "user_reported_both_checks_passed",
           "validation": [
             "Full pytest: 36 passed; one Starlette/httpx deprecation warning.",
             "Browser: page loaded and 10 km displayed as 6.21 mi.",
             "Empty input returned HTTP 422."
           ],
-          "unverified": [
-            "Validation message visible in UI.",
-            "Clear/reset removes input, result, and error."
-          ],
-          "next_action": "The user said to proceed to the next SDLC phase; the unverified UI checks remain a disclosed limitation."
+          "user_reported_acceptance": {
+            "validation_message": "passed",
+            "clear_reset": "passed"
+          },
+          "next_action": "User reported both remaining manual UI acceptance checks passed."
         },
         "7_code_security_review": {
           "status": "review_and_selected_fixes_complete",
@@ -85,7 +85,7 @@
           ],
           "security_assessment": "No security-specific vulnerability identified. Secret check was text-pattern search only, not a dedicated secrets scanner.",
           "limitations": [
-            "No committed baseline diff; implementation files are untracked.",
+            "At review time, there was no committed baseline diff; implementation files were untracked.",
             "Validation message rendering and Clear/reset UI behavior remain unverified.",
             "Unit tests do cover positive and negative half-up rounding boundaries.",
             "The supported numeric response range is limited to results that preserve exact two-decimal precision when represented as a JSON number."
@@ -99,10 +99,10 @@
           "next_action": "Await explicit user approval before starting Step 8."
         },
         "8_verification_pr_release": {
-          "status": "verification_passed_with_limitations_release_blocked",
+          "status": "verification_passed_pr_in_progress",
           "approval": "step_8_authorized",
           "artifact": "verify.md",
-          "timestamp": "2026-12-03T16:51:43+05:30",
+          "timestamp": "2026-12-03T17:01:30+05:30",
           "test_results": [
             "Required command pytest tests/unit tests/integration tests/resilience -v --cov=. exited 4 because tests/resilience does not exist.",
             "Without PYTHONPATH, pytest tests/unit tests/integration -v --cov=. exited 2 because the apps package was not importable under the standalone Windows pytest launcher.",
@@ -118,7 +118,7 @@
             "validation_message": "passed",
             "clear_reset": "passed"
           },
-          "release_status": "Feature branch pushed successfully and is currently the remote default branch; requested main base does not exist. PR remains blocked. No PR or Jira transition was made.",
+          "release_status": "User created remote main at 08fdf8ef802353e2562452c5d855f579f5d994f1. Remote feature and main have unrelated histories. User approved merging main into the existing feature branch with --allow-unrelated-histories; README conflict resolved to retain project title and converter instructions. Merge commit/push and PR creation are in progress.",
           "commit": {
             "sha": "ebdd72864e2b65e06de9b033480b29b208ae0f7a",
             "created_at": "2026-12-03T16:46:55+05:30",
@@ -132,12 +132,18 @@
             "message": "docs: record SCRUM-9 push and verification state",
             "pushed": true
           },
-          "remote_default_branch": "feature/SCRUM-9-unit-converter (GitHub set first pushed branch as default); requested main branch does not exist",
+          "remote_default_branch": "main",
+          "history_resolution": {
+            "main_sha": "08fdf8ef802353e2562452c5d855f579f5d994f1",
+            "merge_strategy": "Merge main into feature with --allow-unrelated-histories; no force push.",
+            "user_approval": "approved",
+            "readme_conflict": "Resolved by retaining the repository title and converter documentation."
+          },
           "artifacts": [
             "verify.md",
             "pr-description.md"
           ],
-          "next_action": "Wait for the intended remote main base branch to be established before opening a PR."
+          "next_action": "Commit and push the history merge, confirm GitHub compares main and feature, then create the PR."
         }
       }
     }

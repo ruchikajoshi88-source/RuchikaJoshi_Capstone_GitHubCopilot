@@ -1,4 +1,6 @@
-# Unit Converter
+# RuchikaJoshi_Capstone_GitHubCopilot
+
+## Unit Converter
 
 A small FastAPI web application for converting temperatures, distances, and weights.
 
